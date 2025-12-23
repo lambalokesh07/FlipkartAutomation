@@ -9,7 +9,11 @@ import org.openqa.selenium.logging.LoggingPreferences;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.BeforeTest;
 import org.testng.annotations.Test;
+import org.openqa.selenium.WebElement;
+import org.testng.Assert;
 
+
+import java.beans.Transient;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
@@ -25,6 +29,52 @@ public class TestCases {
      * TODO: Write your tests here with testng @Test annotation. 
      * Follow `testCase01` `testCase02`... format or what is provided in instructions
      */
+    @Test(enabled=true)
+    public void testCase01() throws InterruptedException {
+        System.out.println("Begining of Test Case 1");
+        driver.get("https://www.flipkart.com");
+        Wrappers.searchProduct(driver, "Washing Machine");
+        Thread.sleep(3000);
+        // sort the Product with popularity
+        WebElement popularity = driver.findElement(By.xpath("//div[text()='Popularity']"));
+        Wrappers.clickOnElement(driver, popularity);
+        Thread.sleep(3000);
+        //Count of items with rating less than or equal to 4 stars.
+        Boolean status = Wrappers.countWashingMachine(
+            driver,
+            By.xpath("//span[contains(@id,'productRating')]"),
+            4.0);
+        Assert.assertTrue(status);
+        System.out.println("End of Test Case 1");
+    }    
+    @Test(enabled=true)
+    public void testCase02() throws InterruptedException {
+        System.out.println("Begining of Test Case 2");
+        driver.get("https://www.flipkart.com");
+        Wrappers.searchProduct(driver, "iPhone");
+        Thread.sleep(3000);
+        Boolean status = Wrappers.printTilteandDiscount(
+            driver,
+            By.xpath("//div[@class='HQe8jr']"),
+            17);
+        Assert.assertTrue(status);
+        System.out.println("End of Test Case 2");
+
+    }
+    
+    @Test(enabled=true)
+    public void testCase03() throws InterruptedException {
+    System.out.println("Begining of Test Case 3");
+        driver.get("https://www.flipkart.com");
+        Wrappers.searchProduct(driver, "Coffee Mug");
+        Thread.sleep(3000);
+        WebElement fourStarandAbove = driver.findElement(By.xpath("//div[contains(text(),'4') and contains(text(),'above')]"));
+        Wrappers.clickOnElement(driver, fourStarandAbove);
+        Thread.sleep(3000);
+        Boolean status = Wrappers.printTitleandImageURLofMug(driver,By.xpath("//span[@class='PvbNMB']"));
+        Assert.assertTrue(status);
+        System.out.println("End of Test Case 3");
+    }
 
      
     /*
